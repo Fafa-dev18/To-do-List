@@ -3,10 +3,15 @@ const fs = require("fs");
 const crypto = require("crypto");
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 const FILE_PATH = "tasks.json";
 
-app.use(express.static(__dirname));
+// Serve só o front-end; server.js, tasks.json e node_modules não vão para a web.
+["/", "/index.html"].forEach((rota) =>
+  app.get(rota, (req, res) => res.sendFile(__dirname + "/index.html"))
+);
+app.get("/style.css", (req, res) => res.sendFile(__dirname + "/style.css"));
+app.get("/script.js", (req, res) => res.sendFile(__dirname + "/script.js"));
 app.use(express.json());
 
 function loadTasks() {
@@ -36,8 +41,10 @@ app.get("/api/tarefas", (req, res) => {
 });
 
 app.post("/api/tarefas", (req, res) => {
-  const texto = req.body.texto?.trim();
+  const texto = typeof req.body?.texto === "string" ? req.body.texto.trim() : "";
   if (!texto) return res.status(400).json({ erro: "Texto obrigatório" });
+  if (texto.length > 200)
+    return res.status(400).json({ erro: "Texto com no máximo 200 caracteres" });
 
   const tarefas = loadTasks();
   const nova = { id: crypto.randomUUID(), texto, feita: false };

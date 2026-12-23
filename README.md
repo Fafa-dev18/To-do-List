@@ -30,17 +30,23 @@ O projeto foi construído utilizando tecnologias puras (Vanilla), sem frameworks
 - **Criação de uma API REST:** Desenvolvimento de rotas estruturadas seguindo as boas práticas dos métodos HTTP:
   - `GET /api/tarefas`: Para listar as tarefas salvas.
   - `POST /api/tarefas`: Para receber e cadastrar novas tarefas.
-  - `DELETE /api/tarefas`: Para remover tarefas específicas.
-- **Persistência em Disco:** Manipulação de arquivos com o módulo `fs` do Node, garantindo que as tarefas fiquem salvas num ficheiro `tarefas.json` e não desapareçam mesmo que o servidor seja reiniciado.
+  - `PATCH /api/tarefas/:id`: Para marcar/desmarcar uma tarefa como feita.
+  - `DELETE /api/tarefas/:id`: Para remover tarefas específicas.
+- **Persistência em Disco:** Manipulação de arquivos com o módulo `fs` do Node, garantindo que as tarefas fiquem salvas num ficheiro `tasks.json` e não desapareçam mesmo que o servidor seja reiniciado.
 - **Resolução de Problemas:** Gerenciamento de middlewares como o `express.json()`, tratamento de erros e permissões de execução de scripts no Windows (PowerShell).
 
 ---
 
 ## 🚀 Como rodar o projeto localmente
 
-Se quiseres testar o projeto no teu computador, segue estes passos:
-
 1. **Clona o repositório:**
    ```bash
-   git clone [https://github.com/TEU_UTILIZADOR/nome-do-repositorio.git](https://github.com/Fafa-dev18/To-do-List)
+   git clone https://github.com/Fafa-dev18/To-do-List.git
+   cd To-do-List
    ```
+2. **Instala as dependências e sobe o servidor:**
+   ```bash
+   npm install
+   npm start
+   ```
+3. Abre `http://localhost:3000` no navegador. As tarefas ficam salvas em `tasks.json`.
